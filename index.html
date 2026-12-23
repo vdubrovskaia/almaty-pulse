@@ -23,9 +23,9 @@ h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
 .chip b{font-weight:700}
 .chip .m{color:var(--mute)}
 .aqi{display:inline-flex;align-items:center;height:24px;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:12px;padding:0 8px}
-.rail{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 20px 10px;scroll-padding:0 20px;scrollbar-width:thin;scrollbar-color:#cfcfcf transparent;cursor:grab}
+.rail{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none;cursor:grab}
 .rail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
-.rail::-webkit-scrollbar{height:4px}.rail::-webkit-scrollbar-thumb{background:#cfcfcf;border-radius:4px}.rail::-webkit-scrollbar-track{margin:0 20px}
+.rail::-webkit-scrollbar{display:none}
 .rail::after{content:"";flex:0 0 8px}
 .c{flex:0 0 156px;height:172px;scroll-snap-align:start;border-radius:16px;padding:14px;display:flex;flex-direction:column;color:var(--ink);text-decoration:none;position:relative;overflow:hidden;cursor:pointer}
 .c .k{font-size:14px;font-weight:600}
