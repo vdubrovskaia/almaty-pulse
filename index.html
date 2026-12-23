@@ -71,7 +71,17 @@ h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
 .again{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
 @media(max-width:480px){body{padding:0}.pulse{border-radius:0;max-width:none}.chip{gap:4px;padding:0 10px 0 8px;font-size:13.5px}.chip svg{width:18px;height:18px}.aqi{font-size:12px;padding:0 6px;height:22px}.chips{gap:6px}}
 @media(prefers-reduced-motion:reduce){.opt .bar,.opt .p{transition:none}.opt.me{animation:none}}
+
+:root[data-part] body{display:block;padding:0;background:var(--card)}
+:root[data-part] .pulse{max-width:none;border-radius:0;box-shadow:none}
+:root[data-part=top] .rail,:root[data-part=top] .poll{display:none}
+:root[data-part=top] .pulse{padding-bottom:16px}
+:root[data-part=top] .chips{margin-bottom:0}
+:root[data-part=poll] .in,:root[data-part=poll] .rail{display:none}
+:root[data-part=poll] .pulse{padding-top:20px}
+:root[data-part=poll] .poll{margin-top:0}
 </style>
+<script>{const p=new URLSearchParams(location.search).get("part");if(p==="top"||p==="poll")document.documentElement.dataset.part=p}</script>
 </head>
 <body>
 <section class="pulse" aria-label="Пульс Алматы">
