@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульс Алматы</title>
+<meta name="claude:search" content="Мобильный блок «Пульс Алматы» для экрана ожидания такси: погода, качество воздуха, карусель карточек с новостью, событием и скидкой дня и опрос дня. Белая карточка в стиле приложения с лаймовыми акцентами. Похоже на виджет городских новостей или сторис-карусель.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f4f2;--card:#fff;--ink:#111;--mute:#6b6b6b;--chip:#f2f2f2;--lime:#c1f11d;--pink:#fde0e3;--red:#e5262a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:24px 12px}
+.pulse{width:100%;max-width:420px;background:var(--card);border-radius:24px;padding:20px 0 20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.in{padding:0 20px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.upd{font-size:15px;line-height:1.25;color:var(--ink);text-align:start}
+.upd svg{display:block;margin-bottom:2px}
+.chips{display:flex;gap:8px;margin:14px 0 16px}
+.chip{display:flex;align-items:center;gap:5px;background:var(--chip);border-radius:16px;padding:8px 12px;font-size:clamp(13px,3.8vw,15px);white-space:nowrap}
+.chip b{font-weight:700}
+.chip .m{color:var(--mute)}
+.aqi{background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 8px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.c{flex:0 0 156px;height:172px;scroll-snap-align:start;border-radius:16px;padding:14px;display:flex;flex-direction:column;color:var(--ink);text-decoration:none;position:relative;overflow:hidden;cursor:pointer}
+.c .k{font-size:14px;font-weight:600}
+.c .t{font-size:17px;font-weight:800;line-height:1.2;margin-top:10px;letter-spacing:-.01em}
+.c .big{font-size:38px;font-weight:800;line-height:1;margin-top:6px;letter-spacing:-.02em}
+.c .t2{font-size:17px;font-weight:800;line-height:1.2;margin-top:4px}
+.c .f{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500}
+.c:focus-visible{outline:3px solid #111;outline-offset:2px}
+.dark{color:#fff;background:
+ radial-gradient(14px 10px at 22% 70%,rgba(255,170,60,.85),transparent 70%),
+ radial-gradient(10px 8px at 40% 76%,rgba(255,90,60,.7),transparent 70%),
+ radial-gradient(18px 12px at 78% 64%,rgba(255,200,120,.6),transparent 70%),
+ radial-gradient(8px 6px at 62% 82%,rgba(255,120,80,.7),transparent 70%),
+ radial-gradient(120% 60% at 50% 100%,#3a2a20 0%,transparent 60%),
+ linear-gradient(180deg,#0d1014 0%,#1b1f24 45%,#2a2420 100%)}
+.dark::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(1.5px 1.5px at 15% 20%,#fff9,transparent),radial-gradient(1.5px 1.5px at 55% 12%,#fff8,transparent),
+ radial-gradient(1.5px 1.5px at 80% 30%,#fff9,transparent),radial-gradient(1.5px 1.5px at 35% 42%,#fff7,transparent),
+ radial-gradient(1.5px 1.5px at 70% 50%,#fff8,transparent),radial-gradient(1.5px 1.5px at 25% 58%,#fff6,transparent),
+ linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.55));pointer-events:none}
+.dark>*{position:relative}
+.dark .k{color:var(--lime)}
+.lime{background:var(--lime)}
+.pink{background:var(--pink)}
+.poll{margin:20px 20px 0;background:#f6f6f6;border-radius:20px;padding:18px 18px 20px}
+.pk{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;font-weight:500}
+.poll h3{margin:10px 0 14px;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.opt{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;margin-top:10px;background:#fff;border:0;border-radius:12px;padding:0 18px;font:600 17px/1.2 Inter,system-ui,sans-serif;color:var(--ink);text-align:start;cursor:pointer;overflow:hidden}
+.opt:first-of-type{margin-top:0}
+.opt:focus-visible{outline:3px solid #111;outline-offset:2px}
+.opt .bar{position:absolute;inset:0 auto 0 0;width:0;background:#ecf9c0;transition:width .5s ease}
+.opt.me .bar{background:var(--lime)}
+.opt span{position:relative}
+.opt .p{font-weight:700;opacity:0;transition:opacity .3s}
+.voted .opt{cursor:default}
+.voted .opt .p{opacity:1}
+.note{margin:12px 0 0;font-size:13px;color:var(--mute);display:none}
+.voted .note{display:block}
+.again{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.opt .bar,.opt .p{transition:none}}
+</style>
+</head>
+<body>
+<section class="pulse" aria-label="Пульс Алматы">
+  <div class="in">
+    <div class="head">
+      <h2>Пульс Алматы</h2>
+      <div class="upd">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        обновлено в 18:40
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 15H7a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 18.4 9 3 3 0 0 1 17.5 15Z"/><path d="M8 18.5h.01M12 18.5h.01M16 18.5h.01M10 21h.01M14 21h.01"/></svg>
+        <b>−3°</b> <span>снег с 20:00</span>
+      </div>
+      <div class="chip"><span class="aqi">156</span> <b>Воздух</b> <span class="m">вредный</span></div>
+    </div>
+  </div>
+
+  <div class="rail" id="rail">
+    <a class="c dark" tabindex="0">
+      <div class="k">Главное</div>
+      <div class="t">Вечером снег: до&nbsp;5&nbsp;см</div>
+      <div class="f"><span>1 из 5</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
+    <a class="c lime" tabindex="0">
+      <div class="k">Событие дня</div>
+      <div class="t">Каток «Медеу» открывает сезон</div>
+      <div class="f"><span>сб, 10:00</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
+    <a class="c pink" tabindex="0">
+      <div class="k">Скидка дня</div>
+      <div class="big">−30%</div>
+      <div class="t2">на кофе в «Арома»</div>
+      <div class="f"><span>3 из 5</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
+  </div>
+
+  <div class="poll" id="poll">
+    <div class="pk">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M8 17v-5M12 17V8M16 17v-8"/></svg>
+      Опрос дня
+    </div>
+    <h3>Первый снег — это…</h3>
+    <div id="opts"></div>
+    <p class="note">Проголосовало 2 418 человек · <button class="again" id="again">переголосовать</button></p>
+  </div>
+</section>
+
+<script>
+{
+  const opts = [
+    {id:'joy', t:'Радость', p:41},
+    {id:'jam', t:'Пробки', p:23},
+    {id:'both', t:'И то и другое', p:36}
+  ];
+  const poll = document.getElementById('poll');
+  const box = document.getElementById('opts');
+  const KEY = 'almaty-pulse-vote';
+  let vote = null;
+  try { vote = localStorage.getItem(KEY); } catch (e) {}
+
+  const render = () => {
+    poll.classList.toggle('voted', !!vote);
+    box.innerHTML = opts.map(o => `
+      <button class="opt${vote === o.id ? ' me' : ''}" data-id="${o.id}" ${vote ? 'aria-pressed="' + (vote === o.id) + '"' : ''}>
+        <i class="bar"></i><span>${o.t}</span><span class="p">${o.p}%</span>
+      </button>`).join('');
+    if (vote) requestAnimationFrame(() => requestAnimationFrame(() => {
+      box.querySelectorAll('.opt').forEach((b, i) => b.querySelector('.bar').style.width = opts[i].p + '%');
+    }));
+  };
+
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.opt');
+    if (!b || vote) return;
+    vote = b.dataset.id;
+    try { localStorage.setItem(KEY, vote); } catch (e) {}
+    render();
+  });
+  document.getElementById('again').addEventListener('click', () => {
+    vote = null;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render();
+  });
+  render();
+}
+</script>
+</body>
+</html>
